@@ -1,4 +1,8 @@
-<?php include 'header.php'; ?>
+
+<?php 
+session_start();
+include 'header.php'; 
+?>
 
 <style>
     body{
@@ -59,6 +63,26 @@
             </div>
 
             <div class="card-body">
+
+                <!-- Display Errors -->
+                <?php if (isset($_SESSION['errors']) && count($_SESSION['errors']) > 0): ?>
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <?php foreach ($_SESSION['errors'] as $error): ?>
+                            <p class="mb-1"><strong>✗</strong> <?php echo htmlspecialchars($error); ?></p>
+                        <?php endforeach; ?>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    <?php unset($_SESSION['errors']); ?>
+                <?php endif; ?>
+
+                <!-- Display Success -->
+                <?php if (isset($_SESSION['success'])): ?>
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <strong>✓</strong> <?php echo htmlspecialchars($_SESSION['success']); ?>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    <?php unset($_SESSION['success']); ?>
+                <?php endif; ?>
 
                 <form action="signup_process.php" method="POST">
 

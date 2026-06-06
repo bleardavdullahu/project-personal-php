@@ -143,7 +143,7 @@ h3{
     <p>All departure times for available routes</p>
 
     <div class="nav">
-        <a href="index.php">Routes</a>
+        <a href="routes.php">Routes</a>
         <a href="tickets.php">Tickets</a>
     </div>
 </div>

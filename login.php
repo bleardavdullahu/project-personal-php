@@ -1,4 +1,7 @@
-<?php include 'header.php'; ?>
+<?php 
+session_start();
+include 'header.php'; 
+?>
 
 <style>
 
@@ -118,6 +121,17 @@
                             Login Account
                         </h2>
 
+                        <!-- Display Errors -->
+                        <?php if (isset($_SESSION['errors']) && count($_SESSION['errors']) > 0): ?>
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <?php foreach ($_SESSION['errors'] as $error): ?>
+                                    <p class="mb-1"><strong>✗</strong> <?php echo htmlspecialchars($error); ?></p>
+                                <?php endforeach; ?>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                            <?php unset($_SESSION['errors']); ?>
+                        <?php endif; ?>
+
                         <form action="login_process.php" method="POST">
 
                             <!-- Email -->
@@ -176,7 +190,7 @@
                                 <a href="register.php"
                                 class="text-decoration-none fw-bold">
 
-                                    Register
+                                    Register 
 
                                 </a>
 

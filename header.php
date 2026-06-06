@@ -72,6 +72,28 @@
             background: white;
         }
 
+        .user-welcome{
+            color: #facc15;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .btn-logout{
+            background: #dc3545;
+            color: white;
+            border-radius: 10px;
+            padding: 8px 18px;
+            font-weight: bold;
+            transition: 0.3s;
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-logout:hover{
+            background: #c82333;
+            color: white;
+        }
+
     </style>
 </head>
 
@@ -131,19 +153,37 @@
                     </a>
                 </li>
 
-                <!-- Login -->
-                <li class="nav-item ms-3">
-                    <a href="login.php" class="btn btn-login">
-                        Login
-                    </a>
-                </li>
+                <?php if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true): ?>
+                    <!-- User logged in - show welcome and logout -->
+                    <li class="nav-item">
+                        <span class="user-welcome">
+                            👤 <?php echo htmlspecialchars($_SESSION['username']); ?>
+                        </span>
+                    </li>
 
-                <!-- Register -->
-                <li class="nav-item">
-                    <a href="register.php" class="btn btn-register">
-                        Register
-                    </a>
-                </li>
+                    <li class="nav-item">
+                        <a href="logout.php" class="btn btn-logout">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </a>
+                    </li>
+
+                <?php else: ?>
+                    <!-- User not logged in - show login and register -->
+                    <!-- Login -->
+                    <li class="nav-item ms-3">
+                        <a href="login.php" class="btn btn-login">
+                            Login
+                        </a>
+                    </li>
+
+                    <!-- Register -->
+                    <li class="nav-item">
+                        <a href="register.php" class="btn btn-register">
+                            Register
+                        </a>
+                    </li>
+
+                <?php endif; ?>
 
             </ul>
 

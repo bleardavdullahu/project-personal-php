@@ -184,7 +184,7 @@ h3{
     <h1>🎫 Ticket Dashboard</h1>
     <p>Manage all your bus reservations in one place</p>
 
-    <a class="back" href="index.php">⬅ Back to Routes</a>
+    <a class="back" href="routes.php">⬅ Back to Routes</a>
 </div>
 
 <div class="container">
